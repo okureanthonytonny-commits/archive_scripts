@@ -21,7 +21,8 @@ Termux, no PC.
   separately, this pipeline compresses locally and deletes only after
   verify.
 - One month at a time — compressed and original data never mix
-  mid-run. WhatsApp media skipped (already compressed on send).
+  mid-run. WhatsApp media is copied as-is, not re-encoded (already
+  compressed on send), then verified, deleted and zipped like the rest.
 - State is append-only, file-based (`state_log.tsv`). Nothing inferred
   from disk state — a crash is recoverable, not a mystery.
 
