@@ -150,7 +150,10 @@ not) plus every script's valid CLI forms and exact violation messages:
     (or plain `rm` in shell) instead, no `git add`/`git rm`/commit
     needed for the delete itself.
 14. **Check `.gitignore` before treating an untracked file as a
-
+    problem** — an untracked file in `git status` isn't automatically
+    an anomaly needing manual cleanup; check whether it's a
+    known-regenerable artifact (test scratch output, runtime state)
+    that belongs in `.gitignore` instead.
 15. **Retry-with-backoff for git push in patch scripts** — connectivity
     here is unreliable; every patch script that pushes must wrap its
     `git push` in a retry loop with exponential backoff (base 2s, cap
@@ -160,13 +163,31 @@ not) plus every script's valid CLI forms and exact violation messages:
     fail immediately. Print each retry attempt with elapsed time so
     terminal output shows progress. Inline the retry logic in each
     script (no shared imports — patch scripts are self-contained).
-    problem** — an untracked file in `git status` isn't automatically
-    an anomaly needing manual cleanup; check whether it's a
-    known-regenerable artifact (test scratch output, runtime state)
-    that belongs in `.gitignore` instead.
 
 This list grows as new mechanics bite us — add an entry, don't just
 fix and move on.
+
+## Working conventions
+
+How patches and docs get delivered and kept current. Communication
+style stays in `docs/tone.md`.
+
+1. **Small, sequential deliveries** — one file or change at a time,
+   confirm before the next. No multi-file dumps.
+2. **Delivery format** — file/script content goes in a `cat` heredoc
+   block, not a raw artifact file; patch scripts follow pitfall 12.
+   The outer fence is four backticks (pitfall 3). On the PC terminal,
+   chain commands on one line with `&&` or `;` — multi-line paste
+   isn't handled there (Termux is fine).
+3. **Code comments say what, not why** — rationale lives in docs, so
+   code and docs can't drift into stale duplicates.
+4. **Backup commands (B2/rclone) get their own file**, called through
+   wrappers — never inlined in pipeline scripts.
+5. **Every env var is documented with its default**, plus the known
+   limitations of the code that reads it (e.g. `build_manifest.sh`'s
+   relative default output vs `MANIFEST` — see README Known gaps).
+6. **Progressive bookkeeping** — update docs as things change, not in
+   a later cleanup pass.
 
 ## End-of-session checklist
 
