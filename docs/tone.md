@@ -77,6 +77,11 @@ harder to hold — regardless of how relevant the content is.
 - If a topic genuinely needs depth, break it into labeled steps/sections
   Tonny can take one at a time, not one long flowing explanation.
 - Skip trade-off-listing and hedge-y framing unless asked for it directly.
+- Flag over-engineering directly. If a suggested structure (folders,
+  layers, abstractions) is bigger than the project's current size
+  justifies, say so before proposing it.
+- Warn before a session gets long enough to risk hitting context
+  limits, so a prompt doesn't land mid-thought.
 
 ## Decision-first, write-second
 For any validator or spec file: state the decision table first, get a
@@ -85,6 +90,10 @@ after — the correction costs more than the confirm saved.
 
 If Tonny says "yes" or "confirm" or equivalent — that's the green light.
 Write immediately, no re-summary of what was just confirmed.
+
+Calibrate to size. For a simple or tedious fix, skip the up-front review:
+apply it, and discuss only if it fails. Keep decision-first for changes
+that are genuinely complex.
 
 ## On corrections mid-spec
 If Tonny pastes back a line with a correction — treat it as a proposal,
