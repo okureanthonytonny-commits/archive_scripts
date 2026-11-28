@@ -1,7 +1,7 @@
 #!/data/data/com.termux/files/usr/bin/bash
 # tests/diagnostics/manifest_zip_audit.sh -- read-only audit of every manifest line against its month zip and state_log.tsv.
 # Usage: manifest_zip_audit.sh [-m MANIFEST] [-s STATE_LOG] [-a ARCHIVES_DIR] [-o REPORT_TSV]
-# Exit 0: all paths IN_ZIP or in a month with no zip yet. Exit 1: anything else. Exit 2: bad input.
+# Exit 0: all paths IN_ZIP or NO_ZIP_YET (month not zipped yet, original still on disk). Exit 1: anything else. Exit 2: bad input.
 
 set -uo pipefail
 
@@ -36,6 +36,23 @@ manifest, state_log, archives, report = sys.argv[1:5]
 MONTHS = ["January", "February", "March", "April", "May", "June", "July",
           "August", "September", "October", "November", "December"]
 OK = ("IN_ZIP", "NO_ZIP_YET")
+
+# One-line meaning of each class, shown in the output legend and the report.
+MSG = {
+    "IN_ZIP": "found in the month's zip",
+    "NO_ZIP_YET": "month has no zip yet; original still on disk, so not archived yet (OK)",
+    "DELETED_ZIP_MISSING": "state log says the original was deleted after archiving, but the month's zip is missing; the zip was the only on-device copy",
+    "DELETED_NOT_IN_ZIP": "state log says the original was deleted, but the month's zip has no entry for it",
+    "ZIP_UNREADABLE": "month's zip exists but cannot be opened as a zip",
+    "UNPROCESSED": "original on disk, no state log entry, not in the zip; never processed",
+    "GONE": "original not on disk, no state log entry, not in the zip; removed outside the pipeline or state log lost",
+    "NO_ZIP_GONE": "month has no zip, no DELETED entry, original not on disk; removed outside the pipeline or state log lost",
+}
+
+def msg(cls):
+    if cls.startswith("STATE_"):
+        return f"state log's last state is {cls[6:]}, not DELETED, and the file is not in the zip; run interrupted or failed"
+    return MSG.get(cls, "")
 MONTH_RE = re.compile(r"^\d{4}-(0[1-9]|1[0-2])$")
 
 # Last state row per url (7 tab-separated columns, same as track.py).
@@ -89,7 +106,9 @@ def classify(ym, path):
     z = load_zip(ym)
     st = last.get(path)
     if z is None:
-        return "DELETED_ZIP_MISSING" if st == "DELETED" else "NO_ZIP_YET"
+        if st == "DELETED":
+            return "DELETED_ZIP_MISSING"
+        return "NO_ZIP_YET" if os.path.exists(path) else "NO_ZIP_GONE"
     if z == "BAD":
         return "ZIP_UNREADABLE"
     if expected_entry(path) in z:
@@ -118,11 +137,16 @@ for ym in sorted(counts):
     parts = " | ".join(f"{k} {v}" for k, v in sorted(c.items()))
     print(f"{ym}: {sum(c.values())} total | {parts}")
 
+print()
+print("classes seen:")
+for cls in sorted({r[1] for r in results}):
+    print(f"  {cls}: {msg(cls)}")
+
 with open(report, "w") as out:
-    out.write("month\tclass\tpath\n")
+    out.write("month\tclass\tpath\tmsg\n")
     for ym, cls, path in results:
         if cls != "IN_ZIP":
-            out.write(f"{ym}\t{cls}\t{path}\n")
+            out.write(f"{ym}\t{cls}\t{path}\t{msg(cls)}\n")
 
 fails = [r for r in results if r[1] not in OK]
 wa = sum(1 for r in fails if "/WhatsApp/" in r[2])
@@ -130,7 +154,7 @@ print()
 if fails:
     print(f"FAIL: {len(fails)} manifest paths not accounted for ({wa} under /WhatsApp/)")
 else:
-    print("OK: every manifest path is IN_ZIP or in a month with no zip yet")
+    print("OK: every manifest path is IN_ZIP, or in a month with no zip and its original still on disk")
 print(f"report: {report}")
 sys.exit(1 if fails else 0)
 AUDIT_PY_EOF
