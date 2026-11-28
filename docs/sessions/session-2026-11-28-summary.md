@@ -81,6 +81,34 @@
 - `archive_junk` has 6 `2099-01` rows (`DELETED_ZIP_MISSING`),
   probably test dummies. Not checked.
 
+## Follow-up: tests, fixtures and audit changes
+
+- Commits: `454b281` (`-m` flag, `manifest_order_audit.sh`), `e15d36e`
+  (note), `fc50e3c` + `aacd8db` (order fixtures and test), `51509a8`
+  (`-s`/`-a` flags, zip fixtures), `a49eb5b` (`NO_ZIP_GONE`, legend,
+  `msg` column), `df4e190` (zip test), `54a0452` (`tests/README.md`).
+- Hermetic tests added: `tests/manifest_order_audit_test.sh` (8 cases)
+  and `tests/manifest_zip_audit_test.sh` (14 cases), both passing on
+  the device. Fixtures are kept in `tests/fixtures/manifest_order/` and
+  `tests/fixtures/manifest_zip/` instead of being rewritten each time.
+  `tests/README.md` says how to run and read every test and
+  diagnostic.
+- `manifest_zip_audit.sh` changes: `-s STATE_LOG` and `-a ARCHIVES_DIR`
+  flags, because `lib/config.sh` sources `.env` after the environment
+  and a `.env` value beats an exported one. New failing class
+  `NO_ZIP_GONE` (month has no zip, no `DELETED` row, original not on
+  disk). Before, such a path was `NO_ZIP_YET` and counted as OK, so a
+  lost original in an unzipped month passed the audit. `NO_ZIP_YET`
+  now requires the original to exist. The output has a "classes seen"
+  legend and the report TSV a fourth `msg` column. Class names did not
+  change.
+- `.env` on the device has no `STATE_LOG` line (checked), so
+  `run_retry_test.sh` is isolated today. `.env.example` has one, so a
+  `.env` copied from it would send that test to the production state
+  log.
+- The real-data audits were not re-run after the `NO_ZIP_GONE` change.
+  The counts earlier in this note predate it.
+
 ## Open items
 
 - Add a zip -> state log direction to the audit (zip entries with no
@@ -95,3 +123,19 @@
 - Rewrite `AGENTS.md` pitfalls 8, 12, 13, 15 for patchx after a few more
   real uses (self-delete, `.patches/`, inline retry no longer apply).
 - 2026-09 (97 manifest lines) and 2026-10 (30) not run yet.
+- Re-run `manifest_zip_audit.sh` on the current manifest and refresh
+  the counts (2026-09 and 2026-10 `NO_ZIP_YET` rows may now show as
+  `NO_ZIP_GONE`).
+- Add `tests/run_all.sh`: hermetic tests plus `check_files.sh`. Leave
+  out `run_retry_test.sh` (needs device files, writes to the real
+  staging dir), `env_sanity_test.sh` (interactive) and the real-data
+  audits (exit 1 is a finding). `check_deps.sh` prompts, so it needs a
+  non-interactive mode first.
+- Add `tests/.scratch/` to `.gitignore`; link `tests/README.md` from
+  `README.md` Docs and the `AGENTS.md` dev commands.
+- Decide `.env` vs exported-env precedence in `lib/config.sh`
+  (affects `run_retry_test.sh` isolation).
+- Find out why the first manifest scan missed the 477 Camera files;
+  check the 6 `2099-01` rows in `archive_junk`.
+- Reconcile `docs/sessions/progress.md` (last update unknown). The
+  `bugQueue.md` and `issues.md` sweeps were not done this session.
