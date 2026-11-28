@@ -679,3 +679,19 @@ normal month-backlog flow. Two real occurrences now (2026-08-27,
 as a real fix (default `OUTPUT` to `$MANIFEST` instead of
 `./archive_manifest.tsv`) if a third occurrence happens rather than
 continuing to rely on remembering the flag.
+
+
+## 2026-11-28: audit blind spot and bookkeeping items
+
+- The current `archive_manifest.tsv` has no rows for files already
+  archived in 2025-12 to 2026-07 (0 of Jan's 212 are present), so a
+  manifest-driven audit only sees what is still on disk there. Needs a
+  zip -> state log direction and a `-m MANIFEST` flag on
+  `tests/diagnostics/manifest_zip_audit.sh`.
+- Backup commands (B2/rclone) need their own file behind wrappers, so a
+  zip can be checked against the backup by path.
+- Env vars are not documented with defaults and limitations in one
+  place.
+- `AGENTS.md` pitfalls 8, 12, 13, 15 describe the heredoc-script era;
+  rewrite them for patchx after a few more real uses.
+- Detail: `session-2026-11-28-summary.md`.
