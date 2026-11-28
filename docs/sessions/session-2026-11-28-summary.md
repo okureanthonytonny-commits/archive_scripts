@@ -58,13 +58,31 @@
   an ABORT, UTF-8 I/O, 17 tests in `tests/test_patchx.py`. First real
   use: the `tone.md` patch.
 
+## Follow-up: manifest audit on older manifests
+
+- `manifest_zip_audit.sh` gained `-m MANIFEST`. New read-only
+  `tests/diagnostics/manifest_order_audit.sh` (`-m`, `-r`, `-c`, `-p`):
+  for failing rows (A) vs archived rows in the same months (B) it
+  reports P(A before B), the number of contiguous A runs, and how
+  many B rows fall before/after the A span.
+- `~/archive_manifest.bak-20261016.tsv` (4880 lines): 1,772 failing
+  paths. 1,223 under `.thumbnails`, 477 `DCIM/Camera` UNPROCESSED,
+  27 `DCIM/Screenshots` GONE, 8 `DCIM/Camera` GONE, 27 under
+  `Pictures/.gs`/`.gs_fs0` GONE. It has no IN_ZIP rows for 2026-01 to
+  2026-04, so it was already rebuilt after those runs.
+- `~/archive_junk/archive_manifest.tsv` (5910 lines) still has the
+  archived rows (2026-01: 212 IN_ZIP, matching the archived count).
+  Its 477 Camera leftovers are lines 1241..2635, one contiguous run
+  after all 1,024 archived 2026-01..04 rows (lines 1..1030): appended
+  later, not interleaved. At line 1241 the Camera listing restarts at
+  `20260115`, which looks like a second scan pass. Why the first pass
+  missed those files is not determined. `.thumbnails` rows are also
+  late (P(A before B) 0.004).
+- `archive_junk` has 6 `2099-01` rows (`DELETED_ZIP_MISSING`),
+  probably test dummies. Not checked.
+
 ## Open items
 
-- Add `-m MANIFEST` to the audit script, then run it on
-  `~/archive_manifest.bak-20261016.tsv` and
-  `~/archive_junk/archive_manifest.tsv`. Compare row order: leftovers
-  appended later than archived rows, or interleaved? (Also open from
-  2026-10-30.)
 - Add a zip -> state log direction to the audit (zip entries with no
   `DELETED` row), since the current manifest cannot see archived files.
 - Check the 2 `GONE` paths in B2 (`rclone lsf`). B2 commands go in their
