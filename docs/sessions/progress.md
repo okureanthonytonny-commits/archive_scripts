@@ -635,3 +635,21 @@
   to archive the 477 files (undecided; no rerun of 2026-01/02/03
   yet), `2026-09` and `2026-10` not run. Detail in
   `session-2026-10-30-summary.md`.
+
+
+## 2026-11-28
+- WhatsApp is copied and zipped, not skipped (`copy` branch for any
+  `/WhatsApp/` path). Zips hold WhatsApp files for April (5 files) and
+  August; Jan-Mar and May-Jul have WhatsApp files in the manifest that
+  are still on disk, never in a zip. Nothing lost.
+- Added `tests/diagnostics/manifest_zip_audit.sh` (read-only, manifest
+  vs zips vs state log). On the current manifest: 581 paths not in a
+  zip, all still on disk except 2 `GONE` (one 2026-03, one 2026-05).
+  The current manifest lacks the archived rows for Dec-Jul, so it only
+  sees leftovers there.
+- Closed the conventions thread: `AGENTS.md` Working conventions
+  section and `tone.md` additions. patchx adjusted, tested and used for
+  the first time on a real repo.
+- Open: audit `-m` flag and old-manifest comparison, B2 check of the 2
+  `GONE` paths, how to archive the leftovers, env var docs. Detail in
+  `session-2026-11-28-summary.md`.
