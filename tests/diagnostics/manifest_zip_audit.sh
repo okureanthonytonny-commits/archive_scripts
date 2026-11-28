@@ -1,6 +1,6 @@
 #!/data/data/com.termux/files/usr/bin/bash
 # tests/diagnostics/manifest_zip_audit.sh -- read-only audit of every manifest line against its month zip and state_log.tsv.
-# Usage: manifest_zip_audit.sh [-m MANIFEST] [-o REPORT_TSV]
+# Usage: manifest_zip_audit.sh [-m MANIFEST] [-s STATE_LOG] [-a ARCHIVES_DIR] [-o REPORT_TSV]
 # Exit 0: all paths IN_ZIP or in a month with no zip yet. Exit 1: anything else. Exit 2: bad input.
 
 set -uo pipefail
@@ -9,11 +9,13 @@ SCRIPT_DIR="$(cd "$(dirname "$(realpath "$0")")/../.." && pwd)"
 source "$SCRIPT_DIR/lib/config.sh"
 
 REPORT="$LOG_DIR/manifest_audit.tsv"
-while getopts "m:o:" opt; do
+while getopts "m:s:a:o:" opt; do
   case "$opt" in
     m) MANIFEST="$OPTARG" ;;
+    s) STATE_LOG="$OPTARG" ;;
+    a) ARCHIVES_DIR="$OPTARG" ;;
     o) REPORT="$OPTARG" ;;
-    *) echo "usage: manifest_zip_audit.sh [-m MANIFEST] [-o REPORT_TSV]" >&2; exit 2 ;;
+    *) echo "usage: manifest_zip_audit.sh [-m MANIFEST] [-s STATE_LOG] [-a ARCHIVES_DIR] [-o REPORT_TSV]" >&2; exit 2 ;;
   esac
 done
 

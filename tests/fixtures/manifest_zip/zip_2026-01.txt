@@ -1,0 +1,3 @@
+DCIM/Camera/A.webp
+DCIM/Camera/B.mp4
+Pictures/WhatsApp/W.jpg
