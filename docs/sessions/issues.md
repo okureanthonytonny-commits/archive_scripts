@@ -494,53 +494,37 @@ style only**
   added to both as its own entry point. See `progress.md` 2026-08-16.
 
 ## Status snapshot at handoff
-- **All 5 months in the original backlog are fully done**: compressed,
-  zipped, verified, staging cleared. `2026-04`, `2026-01`, `2026-03`
-  ran individually across earlier sessions; `2025-12` and `2026-02` ran
-  together, fully unattended, via `run_overnight.sh` this session
-  (6h59m, no skips, no manual intervention).
-- 2099-01 (test month, not real data): fully done, same as above — zip
-  exists in `Archives/`. Its 6 source files are gone (correctly
-  deleted); re-running it now tests `MISSING` handling, not a repeat
-  smoke test.
-- Trust test: **3/3**, and now proven at the unattended-multi-month
-  level too, not just single-month. The specific "can this run
-  unattended overnight" question this trust test existed to answer is
-  closed.
-- Pass 2 (verify) is now backgrounded across files
-  (`MAX_PARALLEL_VERIFY`), same pattern as Pass 1's video compression
-  — not yet exercised on a real month, since both months this session
-  predate the patch.
-- Circuit-breaker (skip isolated month failures, stop on systemic
-  ones) is live in `multi_month_zipper.sh` but has never actually
-  fired for real — both months this session succeeded outright. Still
-  unverified in practice, only by code reading.
-- No months remain in the original backlog. Future runs are new data
-  going forward, not backlog clearance — a different mode than every
-  session so far.
 
-**Update, 2026-08-15:** everything above is still accurate — no new
-pipeline runs happened in the 2026-08-12/13/15 sessions, which were
-doc/tooling-only (`.env` support, `--include`/`--exclude` redesign,
-`CONTRACTS.txt`/`AGENTS.md`/`ideas.md` restructuring). See
-`progress.md` 2026-08-15 for that work.
+Snapshot 2026-12-04. Open items only; resolved history is in the
+sections above and in `progress.md`. These move to GitHub Issues next.
 
-**Update, 2026-08-16:** `docs/architecture.md` + the mermaid diagram
-now reflect `config.sh`/`build_manifest.sh` — the doc-staleness item
-flagged 2026-08-13 is fully closed. Also fixed an unrelated
-pre-existing mermaid syntax bug (`StateFile` node's malformed cylinder
-shape) found while parse-validating the diagram before delivery. See
-`progress.md` 2026-08-16.
+- Backlog archived through `2026-08`. `2026-09` (97 manifest lines) and
+  `2026-10` (30) not run.
+- Leftovers (477 pre-April `Camera` files, WhatsApp, other paths) not
+  archived; how to archive them is undecided. No rerun of 2026-01/02/03
+  until then (`multi_month_zipper.sh` skips a month whose zip exists).
+- Audit: add a zip -> state log direction to `manifest_zip_audit.sh`;
+  re-run it on the current manifest (earlier counts predate
+  `NO_ZIP_GONE`).
+- B2: check the 2 `GONE` paths with `rclone lsf`; B2 commands go in
+  their own file behind wrappers.
+- Find out why the first manifest scan missed the 477 `Camera` files;
+  check the 6 `2099-01` rows in `archive_junk`.
+- Decide `.env` vs exported-env precedence in `lib/config.sh` (affects
+  `run_retry_test.sh` isolation).
+- Document every env var with its default and known limits.
+- Add `tests/run_all.sh` (hermetic tests plus `check_files.sh`);
+  `check_deps.sh` needs a non-interactive mode first.
+- Rewrite `AGENTS.md` pitfalls 8, 12, 13, 15 for patchx after a few
+  more real uses.
+- Deferred bug: `build_manifest.sh` default output path (`bugQueue.md`).
+- Known gaps still open: no `ffmpeg` timeout, no size-ratio check
+  before delete, no zip regeneration (README and architecture.md Known
+  gaps).
 
-**Update, 2026-08-17:** No pipeline runs, no backlog items picked up --
-session was delivery-tooling only (repo URL added to `AGENTS.md`,
-heredoc-delivery convention documented, a real self-delete bug in that
-convention found and fixed, `.gitignore` hygiene pitfall added, one
-stray test artifact ignored). The three backlog items above (orphan
-enumeration, storage reorg, tmux/wake-lock dedup) are all still open
-and unchanged. See `progress.md` 2026-08-17.
+Detail: `session-2026-11-28-summary.md`.
 
-## Resolved 2026-08-21: orphan enumeration through verify()
+&
 
 Two separate implementations of this converged and got reconciled this
 session:
