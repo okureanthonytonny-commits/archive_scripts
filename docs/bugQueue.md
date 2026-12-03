@@ -24,7 +24,14 @@ not next)
 
 ## Deferred
 
-(none currently)
+- [deferred] `build_manifest.sh` writes to `./archive_manifest.tsv`
+  (cwd-relative) while every other script reads `$MANIFEST` (default
+  `$HOME/archive_manifest.tsv`). Run from inside the repo without `-o`,
+  it writes the wrong file and the month run reports 0 files with no
+  error. Hit twice (2026-08-27, 2026-09-04). Workaround: always pass
+  `-o ~/archive_manifest.tsv`. Fix deferred until a third occurrence:
+  default `OUTPUT` to `$MANIFEST`. Detail: `sessions/issues.md`
+  2026-09-04.
 
 ## Resolved
 
