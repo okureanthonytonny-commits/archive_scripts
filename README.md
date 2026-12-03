@@ -140,5 +140,7 @@ as Pass 1.
   state machine, verify barrier, what each log file is for.
 - [archive-architecture.mermaid](docs/archive-architecture.mermaid) —
   same pipeline as a diagram.
+- [tests/README.md](tests/README.md) — how to run and read every test and
+  diagnostic.
 - [sessions/](docs/sessions/) — session-by-session history: every bug
   found, decision made, and rewrite, in order.

@@ -14,3 +14,6 @@ tests/fixtures/**/*.mov
 .patches/*
 
 .env
+
+# Hermetic test scratch space
+tests/.scratch/

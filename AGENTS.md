@@ -40,6 +40,7 @@ Preflight checks before a real run:
   bash tests/diagnostics/orphan_status.sh YYYY-MM   # per-file staged/state status
 
 Tests:
+  # what each test/diagnostic does and how to read its output: tests/README.md
   bash tests/run_retry_test.sh             # retry-on-FAILED, isolated STATE_LOG, no real deletes
   bash tests/env_sanity_test.sh            # interactive: real device dirs, .env/--include/--exclude, dummy manifest only
 
