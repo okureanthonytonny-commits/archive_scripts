@@ -524,7 +524,7 @@ sections above and in `progress.md`. These move to GitHub Issues next.
 
 Detail: `session-2026-11-28-summary.md`.
 
-&
+## Resolved 2026-08-21: orphan enumeration through verify()
 
 Two separate implementations of this converged and got reconciled this
 session:
