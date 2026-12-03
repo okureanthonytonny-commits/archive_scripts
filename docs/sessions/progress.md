@@ -653,3 +653,24 @@
 - Open: audit `-m` flag and old-manifest comparison, B2 check of the 2
   `GONE` paths, how to archive the leftovers, env var docs. Detail in
   `session-2026-11-28-summary.md`.
+
+## 2026-11-28 (follow-up)
+- Ran the audit on older manifests: `manifest_zip_audit.sh -m` plus the
+  new `tests/diagnostics/manifest_order_audit.sh`.
+  `archive_junk/archive_manifest.tsv` still has the archived rows; its
+  477 Camera leftovers are one contiguous run (lines 1241..2635) after
+  all archived 2026-01..04 rows, a second scan pass appended later.
+  `~/archive_manifest.bak-20261016.tsv` was already rebuilt (no
+  `IN_ZIP` rows for 2026-01..04). Why the first pass missed the 477
+  files is still open.
+- `manifest_zip_audit.sh` gained `-s STATE_LOG` / `-a ARCHIVES_DIR`
+  (a `.env` value beats an exported one in `lib/config.sh`) and a
+  `NO_ZIP_GONE` failing class; `NO_ZIP_YET` now requires the original
+  on disk. Real-data audits not re-run since, so the counts above
+  predate it.
+- Added hermetic tests `manifest_order_audit_test.sh` (8 cases) and
+  `manifest_zip_audit_test.sh` (14 cases), their fixtures, and
+  `tests/README.md`. Both tests pass on the device.
+- `.env` on the device has no `STATE_LOG` line, so `run_retry_test.sh`
+  is isolated today; a `.env` copied from `.env.example` would not be.
+- Open items: `session-2026-11-28-summary.md`.
