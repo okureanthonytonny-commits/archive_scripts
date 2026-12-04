@@ -139,13 +139,10 @@ not) plus every script's valid CLI forms and exact violation messages:
     multi-line text: `patchx --json '<json>'` with `\n` escapes and
     non-ASCII as `\uXXXX`, so it pastes as a single line. Run from
     inside the repo. Supersedes the heredoc-wrapped `.py` script.
-13. **Self-delete a patch script with plain `rm`, not `git rm -f`** —
-    `.patches/*` is itself gitignored (see `.gitignore`), so a patch
-    script is never tracked in the first place; `git rm -f` on it
-    fails with "pathspec did not match any files" and aborts the
-    script before the push-of-self-delete step. Use `os.remove(path)`
-    (or plain `rm` in shell) instead, no `git add`/`git rm`/commit
-    needed for the delete itself.
+13. **patchx refuses a gitignored path** — an op on a file that
+    `.gitignore` covers is an `ABORT` and nothing is written, since the
+    commit could never hold it. If an ABORT names a path you expect to
+    track, check `.gitignore` first.
 14. **Check `.gitignore` before treating an untracked file as a
     problem** — an untracked file in `git status` isn't automatically
     an anomaly needing manual cleanup; check whether it's a
