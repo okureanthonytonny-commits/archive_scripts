@@ -134,13 +134,11 @@ not) plus every script's valid CLI forms and exact violation messages:
     once — check delivered file output for stray literal `\n`/`\t`
     text as part of the normal post-write look, not just `bash -n`.
 
-12. **Preferred patch-delivery format: single artifact, heredoc-wrapped,
-    self-running** — one `.sh` artifact containing `mkdir -p .patches`,
-    then `cat > .patches/patch_name.py << 'UNIQUE_EOF' ... UNIQUE_EOF`,
-    then the `python3 .patches/patch_name.py` call, all in one block.
-    Copy-paste straight into Termux with no separate save-then-run
-    step. Supersedes delivering the raw `.py` as its own artifact plus
-    typed instructions.
+12. **Preferred patch-delivery format: one-line `patchx` command** —
+    one op: `patchx replace FILE OLD NEW -m MSG`; several ops or
+    multi-line text: `patchx --json '<json>'` with `\n` escapes and
+    non-ASCII as `\uXXXX`, so it pastes as a single line. Run from
+    inside the repo. Supersedes the heredoc-wrapped `.py` script.
 13. **Self-delete a patch script with plain `rm`, not `git rm -f`** —
     `.patches/*` is itself gitignored (see `.gitignore`), so a patch
     script is never tracked in the first place; `git rm -f` on it
