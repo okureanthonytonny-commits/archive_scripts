@@ -106,17 +106,15 @@ not) plus every script's valid CLI forms and exact violation messages:
    fragment first (`SKIPPED` if found), then the old-state text
    (`WRITTEN` if found and replaced), else `ABORT`. Never re-run a
    patch blind after a dropped session.
-8. **Patch scripts commit + push + self-delete themselves** —
-   `.patches/` should be empty between sessions. `SKIPPED` and
-   confirmed-already-in-sync outcomes self-delete too, not just
-   `WRITTEN`; only `ABORT` leaves the script behind for inspection.
-   `WRITTEN` output includes the resulting commit hash and message —
-   `WRITTEN (<hash>: <commit message>)` — so a scan of terminal output
-   alone shows what landed, no separate `git log` check needed.
-   Idempotency must check against `git show HEAD:<path>`, not just
-   current file content or file existence — a partial prior run (file
-   written, commit failed, e.g. missing git identity) must resume and
-   finish the commit, not silently report `SKIPPED` forever.
+8. **Patches go through `patchx`, which commits, pushes and reports** —
+   there is no patch script to write or self-delete, so `.patches/`
+   stays unused. Every op is checked against `git show HEAD:<path>`, so
+   a partial prior run (file written, commit failed) resumes and
+   finishes the commit instead of reporting `SKIPPED` forever. Run
+   states: `WRITTEN (<hash>: <message>)`, `WRITTEN locally ... NOT
+   pushed`, `PUSHED (<n> earlier commit(s))`, `SKIPPED`,
+   `ABORT: <reason>`; one ABORT writes nothing. A commit holds only the
+   files the run touched. Full list: `patchx --help states`.
 9. **Large file content -> staged heredoc, not one giant Python
    string** — a full-file overwrite embedded as one long
    `new_content = '...'` line is fragile to paste into a mobile
