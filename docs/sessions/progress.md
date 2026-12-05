@@ -674,3 +674,12 @@
 - `.env` on the device has no `STATE_LOG` line, so `run_retry_test.sh`
   is isolated today; a `.env` copied from `.env.example` would not be.
 - Open items: `session-2026-11-28-summary.md`.
+
+## 2026-12-05
+- Rewrote `AGENTS.md` pitfalls 8, 12, 13, 15 for patchx in place
+  (numbers kept, other docs cite them) and pointed Working conventions
+  item 2 at patchx (`366b9bc`..`a1572f7`). Pitfall 12 notes that heredoc
+  `.py` scripts remain for ops patchx lacks (delete, move, symlink
+  fixes); pitfalls 7, 9, 11 unchanged.
+- Removed that item from the `issues.md` snapshot. Remaining open items
+  are still to move to GitHub Issues.
