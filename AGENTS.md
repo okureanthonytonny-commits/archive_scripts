@@ -138,7 +138,9 @@ not) plus every script's valid CLI forms and exact violation messages:
     one op: `patchx replace FILE OLD NEW -m MSG`; several ops or
     multi-line text: `patchx --json '<json>'` with `\n` escapes and
     non-ASCII as `\uXXXX`, so it pastes as a single line. Run from
-    inside the repo. Supersedes the heredoc-wrapped `.py` script.
+    inside the repo. Supersedes the heredoc-wrapped `.py` script for
+    replace, append and create; ops patchx lacks (delete, move, symlink
+    fixes) still use a heredoc `.py` script (pitfalls 7, 9, 11).
 13. **patchx refuses a gitignored path** — an op on a file that
     `.gitignore` covers is an `ABORT` and nothing is written, since the
     commit could never hold it. If an ABORT names a path you expect to
