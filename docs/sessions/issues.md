@@ -495,7 +495,7 @@ style only**
 
 ## Status snapshot at handoff
 
-Snapshot 2026-12-04. Open items only; resolved history is in the
+Snapshot 2026-12-05. Open items only; resolved history is in the
 sections above and in `progress.md`. These move to GitHub Issues next.
 
 - Backlog archived through `2026-08`. `2026-09` (97 manifest lines) and
@@ -515,8 +515,6 @@ sections above and in `progress.md`. These move to GitHub Issues next.
 - Document every env var with its default and known limits.
 - Add `tests/run_all.sh` (hermetic tests plus `check_files.sh`);
   `check_deps.sh` needs a non-interactive mode first.
-- Rewrite `AGENTS.md` pitfalls 8, 12, 13, 15 for patchx after a few
-  more real uses.
 - Deferred bug: `build_manifest.sh` default output path (`bugQueue.md`).
 - Known gaps still open: no `ffmpeg` timeout, no size-ratio check
   before delete, no zip regeneration (README and architecture.md Known
