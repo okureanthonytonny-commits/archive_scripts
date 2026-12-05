@@ -166,8 +166,9 @@ style stays in `docs/tone.md`.
 1. **Small, sequential deliveries** — one file or change at a time,
    confirm before the next. No multi-file dumps.
 2. **Delivery format** — file/script content goes in a `cat` heredoc
-   block, not a raw artifact file; patch scripts follow pitfall 12.
-   The outer fence is four backticks (pitfall 3). On the PC terminal,
+   block, not a raw artifact file; patches are one-line `patchx`
+   commands (pitfall 12). The outer fence is four backticks
+   (pitfall 3). On the PC terminal,
    chain commands on one line with `&&` or `;` — multi-line paste
    isn't handled there (Termux is fine).
 3. **Code comments say what, not why** — rationale lives in docs, so
