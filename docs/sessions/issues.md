@@ -495,32 +495,14 @@ style only**
 
 ## Status snapshot at handoff
 
-Snapshot 2026-12-05. Open items only; resolved history is in the
-sections above and in `progress.md`. These move to GitHub Issues next.
+Snapshot 2026-12-27. Open items are tracked in GitHub Issues:
+https://github.com/okureanthonytonny-commits/archive_scripts/issues
 
-- Backlog archived through `2026-08`. `2026-09` (97 manifest lines) and
-  `2026-10` (30) not run.
-- Leftovers (477 pre-April `Camera` files, WhatsApp, other paths) not
-  archived; how to archive them is undecided. No rerun of 2026-01/02/03
-  until then (`multi_month_zipper.sh` skips a month whose zip exists).
-- Audit: add a zip -> state log direction to `manifest_zip_audit.sh`;
-  re-run it on the current manifest (earlier counts predate
-  `NO_ZIP_GONE`).
-- B2: check the 2 `GONE` paths with `rclone lsf`; B2 commands go in
-  their own file behind wrappers.
-- Find out why the first manifest scan missed the 477 `Camera` files;
-  check the 6 `2099-01` rows in `archive_junk`.
-- Decide `.env` vs exported-env precedence in `lib/config.sh` (affects
-  `run_retry_test.sh` isolation).
-- Document every env var with its default and known limits.
-- Add `tests/run_all.sh` (hermetic tests plus `check_files.sh`);
-  `check_deps.sh` needs a non-interactive mode first.
-- Deferred bug: `build_manifest.sh` default output path (`bugQueue.md`).
-- Known gaps still open: no `ffmpeg` timeout, no size-ratio check
-  before delete, no zip regeneration (README and architecture.md Known
-  gaps).
-
-Detail: `session-2026-11-28-summary.md`.
+- #2 rebuild (requirements, path warnings); #3 leftovers; #5 first
+  scan miss; #6 2026-09/10; #7 audit; #8 B2 `GONE` paths; #9
+  `2099-01` rows. #4 duplicates #3.
+- Not filed: `tests/run_all.sh`, non-interactive `check_deps.sh`; the
+  `build_manifest.sh` default output bug stays in `bugQueue.md`.
 
 ## Resolved 2026-08-21: orphan enumeration through verify()
 
