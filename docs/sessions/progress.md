@@ -683,3 +683,14 @@
   fixes); pitfalls 7, 9, 11 unchanged.
 - Removed that item from the `issues.md` snapshot. Remaining open items
   are still to move to GitHub Issues.
+
+## 2026-12-27
+- Moved the repo, manifest, staging, logs and snapshots into `~/AS/` to
+  avoid deleting a needed file by accident. This breaks the default
+  paths, which point directly under `$HOME`. Not fixed; see #2.
+- Decided to rebuild the pipeline: terminal PoC, then a Kotlin Android
+  app in its own repo, with the pipeline separated from time
+  partitioning (#2). The current pipeline is not expected to run again
+  until about March 2027.
+- Moved open items to GitHub Issues (#2-#9; #4 closed as a duplicate of
+  #3) and pointed the `issues.md` snapshot there.
